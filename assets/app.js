@@ -1,14 +1,14 @@
 /* Yuanhang Zhou · static portfolio: terminal, desktop navigation, layered cards. */
 const GITHUB = "https://github.com/oniszczukthommy-wq";
 const products = [
-  { tag: "AI MUSIC · CREATIVE WORKFLOW", title: "Osmanthus", cover: "music", desc: "从一句灵感开始，写词、试听、分轨编辑。\n把 AI 生成变成可以反复修改的音乐创作。\n让创作者始终保留选择与表达。", note: "本机工作台 · 歌曲流程可体验", repo: "ai-music-workbench-showcase", source: "Osmanthus" },
-  { tag: "AI GAME · INTERACTIVE STORY", title: "夜班档案 · 狐狸警官", cover: "detective", desc: "走进案发现场，与 AI 角色对话。\n搜集物证，交叉核对不同角色的线索，\n用自己的判断拼出案件真相。", note: "本机原型 · 三档难度", repo: "night-shift-ai-detective-showcase" },
+  { tag: "AI MUSIC · CREATIVE WORKFLOW", title: "Osmanthus", cover: "music", desc: "从一句灵感开始，写词、试听、分轨编辑。\n把 AI 生成变成可以反复修改的音乐创作。\n让创作者始终保留选择与表达。", note: "本机工作台 · 歌曲流程可体验", repo: "Osmanthus", source: "Osmanthus" },
+  { tag: "AI GAME · INTERACTIVE STORY", title: "夜班档案 · 狐狸警官", cover: "detective", desc: "走进案发现场，与 AI 角色对话。\n搜集物证，交叉核对不同角色的线索，\n用自己的判断拼出案件真相。", note: "本机原型 · 三档难度" },
   { tag: "FILM · SHOT RETRIEVAL AGENT", title: "Shot Agent", cover: "shot", desc: "让镜头成为可检索、可追问的创作参考。\n从 244 个开源电影镜头中找画面、找台词，\n让每个回答都能回到具体的镜头证据。", note: "在线演示 · CC BY 3.0 素材", repo: "film-shot-agent", demo: "https://film-shot-agent.onrender.com/" },
-  { tag: "MUSIC · INTERACTIVE INSTRUMENT", title: "Guitar Workbench", cover: "guitar", desc: "把浏览器变成随时可以拨响的吉他。\n用键盘、触屏或手势演奏，跟着曲谱练习，\n把一次灵感留下来，成为自己的录音。", note: "交互原型 · 设备能力影响手势体验", repo: "guitar-workbench-showcase" },
+  { tag: "MUSIC · INTERACTIVE INSTRUMENT", title: "Guitar Workbench", cover: "guitar", desc: "把浏览器变成随时可以拨响的吉他。\n用键盘、触屏或手势演奏，跟着曲谱练习，\n把一次灵感留下来，成为自己的录音。", note: "交互原型 · 设备能力影响手势体验" },
 ];
 const toolProjects = [
-  { tag: "PRODUCTIVITY · PM WORKSPACE", title: "Blue PM 工作台", icon: "wrench", desc: "从产品研究、需求访谈到 PRD 与任务看板。\n让资料、文档与决策留在同一条工作流里，\nAI 修改先确认，每次迭代都有迹可循。", note: "本机应用 · 自动开发与部署待接入", repo: "blue-pm-workbench-showcase" },
-  { tag: "VISUAL · AI WORKFLOW PROTOTYPE", title: "Edge AI Vision Studio", icon: "film", desc: "用画布整理视觉创作中的想法与任务。\n从素材组织、生成队列到结果导出，\n探索一个可恢复、可追踪的视觉工作台。", note: "Mock 原型 · 尚未接入真实生成模型", repo: "edge-ai-vision-studio-showcase" },
+  { tag: "PRODUCTIVITY · PM WORKSPACE", title: "Blue PM 工作台", icon: "wrench", desc: "从产品研究、需求访谈到 PRD 与任务看板。\n让资料、文档与决策留在同一条工作流里，\nAI 修改先确认，每次迭代都有迹可循。", note: "本机应用 · 自动开发与部署待接入" },
+  { tag: "VISUAL · AI WORKFLOW PROTOTYPE", title: "Edge AI Vision Studio", icon: "film", desc: "用画布整理视觉创作中的想法与任务。\n从素材组织、生成队列到结果导出，\n探索一个可恢复、可追踪的视觉工作台。", note: "Mock 原型 · 尚未接入真实生成模型" },
 ];
 const notes = [
   {
@@ -139,7 +139,7 @@ const sets = {
 };
 const cursor = {product: 0, tool: 0, notes: 0};
 const esc = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"})[char]);
-const externalLink = (url, text, className = "") => `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+const externalLink = (url, text, className = "") => url ? `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>` : (className ? "" : text);
 
 function renderCards(set) {
   const stage = document.getElementById(`${set}Stage`);
@@ -149,7 +149,7 @@ function renderCards(set) {
     article.setAttribute("aria-roledescription", "卡片");
     article.setAttribute("aria-label", `${index + 1} / ${sets[set].length}：${item.title}`);
     article.dataset.index = index;
-    const intro = item.url || `${GITHUB}/${item.repo}`;
+    const intro = item.url || (item.repo ? `${GITHUB}/${item.repo}` : "");
     const cover = item.cover && `./assets/${set === "notes" ? item.cover : `cover-${item.cover}`}.svg`;
     const heading = cover
       ? externalLink(intro, `<img src="${cover}" alt="${esc(item.title)} · ${set === "notes" ? "文章封面" : "项目概念插画"}" width="600" height="320">`, "card-cover")
